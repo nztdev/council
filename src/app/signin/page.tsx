@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Sparkles } from "lucide-react";
+import { Logo } from "@/components/logo";
 import { useAuth } from "@/lib/auth";
 import { afterAuthPath } from "@/lib/pending-invite";
 import { enterPreviewMode } from "@/lib/preview";
@@ -39,9 +40,10 @@ export default function SignInPage() {
 
   return (
     <div className="max-w-md w-full mx-auto px-6 pt-16 pb-10 flex-1 flex flex-col">
-      <p className="font-mono text-xs tracking-widest uppercase text-ink-soft mb-3">
-        Council
-      </p>
+      <div className="flex items-center gap-2.5 mb-6">
+        <Logo size={28} className="text-ink" accent="var(--color-brass)" />
+        <span className="font-display font-semibold text-xl">Council</span>
+      </div>
       <h1 className="font-display font-semibold tracking-tight text-4xl leading-tight mb-2">
         Welcome back.
       </h1>

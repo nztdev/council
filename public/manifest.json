@@ -2,22 +2,14 @@
   "name": "Council",
   "short_name": "Council",
   "description": "Ask the people whose judgement you trust.",
-  "start_url": ".",
+  "start_url": "queue/",
+  "scope": ".",
   "display": "standalone",
-  "background_color": "#efece4",
-  "theme_color": "#efece4",
+  "background_color": "#f6f8f7",
+  "theme_color": "#f6f8f7",
   "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

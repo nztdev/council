@@ -16,12 +16,36 @@ import { BottomNav } from "@/components/bottom-nav";
 import { RegisterServiceWorker } from "@/components/register-sw";
 import { PreviewBanner } from "@/components/preview-banner";
 import { basePath } from "@/lib/base-path";
+import { SITE_URL } from "@/lib/site";
+
+const DESCRIPTION =
+  "Private councils of people you choose. Post a question, get honest answers, then decide.";
 
 export const metadata: Metadata = {
-  title: "Council",
-  description: "Ask the people whose judgement you trust.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: "Council - ask the people whose judgement you trust", template: "%s | Council" },
+  description: DESCRIPTION,
   manifest: `${basePath}/manifest.json`,
-  icons: { icon: `${basePath}/icon-192.png` },
+  icons: {
+    icon: [
+      { url: `${basePath}/icon.svg`, type: "image/svg+xml" },
+      { url: `${basePath}/icon-192.png`, sizes: "192x192", type: "image/png" },
+    ],
+    apple: `${basePath}/apple-touch-icon.png`,
+  },
+  openGraph: {
+    type: "website",
+    siteName: "Council",
+    title: "Council - ask the people whose judgement you trust",
+    description: DESCRIPTION,
+    images: [{ url: "og-image.png", width: 1200, height: 630, alt: "Council" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Council - ask the people whose judgement you trust",
+    description: DESCRIPTION,
+    images: ["og-image.png"],
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
