@@ -99,14 +99,17 @@ export default function Home() {
         <div className="ui-card -mt-16 relative z-10 p-5">
           <div className="flex items-center gap-2.5 mb-3">
             <div className="h-9 w-9 rounded-full bg-indigo-soft flex items-center justify-center font-display font-semibold">
-              J
+              M
             </div>
             <p className="text-[13px] text-ink-soft">
-              <b className="text-ink">James</b> · Business Council
+              <b className="text-ink">Marta</b> · Family
             </p>
           </div>
-          <p className="font-display font-semibold text-[22px] leading-tight mb-4">
-            Should I hire this developer?
+          <p className="font-display font-semibold text-[22px] leading-tight mb-1.5">
+            Should I take the job offer in Lisbon?
+          </p>
+          <p className="text-sm text-ink-soft mb-4">
+            Better pay, but it means leaving everyone I know.
           </p>
           <div className="flex gap-2 text-sm font-semibold" aria-hidden="true">
             <span className="flex-1 text-center py-2.5 rounded-full bg-ink text-white">Yes</span>

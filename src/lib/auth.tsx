@@ -11,6 +11,7 @@ import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
 import { hueFromId } from "@/lib/hue";
 import { isPreviewMode, exitPreviewMode } from "@/lib/preview";
+import { markSignedInBefore } from "@/lib/returning";
 import { PREVIEW_USER_ID } from "@/lib/repositories/mock";
 import { userRepository } from "@/lib/repositories";
 import type { User } from "@/types";
@@ -73,14 +74,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     supabase.auth.getSession().then(async ({ data }) => {
       if (cancelled) return;
       setSession(data.session);
-      if (data.session) await loadProfile(data.session.user.id);
+      if (data.session) {
+        markSignedInBefore();
+        await loadProfile(data.session.user.id);
+      }
       setLoading(false);
     });
 
     const { data: listener } = supabase.auth.onAuthStateChange(
       async (_event, newSession) => {
         setSession(newSession);
-        if (newSession) await loadProfile(newSession.user.id);
+        if (newSession) {
+          markSignedInBefore();
+          await loadProfile(newSession.user.id);
+        }
         else setProfile(null);
       }
     );
