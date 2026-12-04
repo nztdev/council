@@ -12,6 +12,7 @@ import { supabase } from "@/lib/supabase";
 import { hueFromId } from "@/lib/hue";
 import { isPreviewMode, exitPreviewMode } from "@/lib/preview";
 import { markSignedInBefore } from "@/lib/returning";
+import { basePath } from "@/lib/base-path";
 import { PREVIEW_USER_ID } from "@/lib/repositories/mock";
 import { userRepository } from "@/lib/repositories";
 import type { User } from "@/types";
@@ -28,6 +29,10 @@ interface AuthState {
   ) => Promise<{ error: string | null }>;
   signIn: (email: string, password: string) => Promise<{ error: string | null }>;
   signOut: () => Promise<void>;
+  /** Emails a link to choose a new password. */
+  requestPasswordReset: (email: string) => Promise<{ error: string | null }>;
+  /** Sets a new password for the signed-in (or recovery-link) user. */
+  updatePassword: (password: string) => Promise<{ error: string | null }>;
   /** Re-fetches the profile (e.g. after completing onboarding) - the
    * provider only fetches it automatically on sign-in/mount, so any
    * change made outside of that (like onboarding) needs this called
@@ -115,6 +120,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return { error: error?.message ?? null };
   }
 
+  async function requestPasswordReset(email: string) {
+    // The link in the email must come back to this site, so its address
+    // has to be allowed in Supabase (Authentication -> URL Configuration).
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}${basePath}/reset-password/`,
+    });
+    return { error: error?.message ?? null };
+  }
+
+  async function updatePassword(password: string) {
+    const { error } = await supabase.auth.updateUser({ password });
+    return { error: error?.message ?? null };
+  }
+
   async function signOut() {
     if (isPreviewMode()) {
       exitPreviewMode();
@@ -141,6 +160,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         signUp,
         signIn,
         signOut,
+        requestPasswordReset,
+        updatePassword,
         refreshProfile,
       }}
     >

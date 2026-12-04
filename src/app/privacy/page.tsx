@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CONTACT_EMAIL } from "@/lib/site";
 
 // DRAFT placeholder: replace with the real privacy policy before inviting
 // anyone outside a small group of testers. The list below describes what the
@@ -36,7 +37,7 @@ export default function PrivacyPage() {
       </p>
 
       <h2 className="font-display font-semibold text-lg mb-2">Contact</h2>
-      <p className="text-sm text-ink-soft">[Contact address to be added]</p>
+      <p className="text-sm text-ink-soft">{CONTACT_EMAIL || "[Contact address to be added]"}</p>
     </div>
   );
 }

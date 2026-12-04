@@ -18,7 +18,7 @@ export function BottomNav() {
   const pathname = usePathname();
   const { session } = useAuth();
 
-  const hiddenOn = ["/signin", "/signup", "/onboarding"];
+  const hiddenOn = ["/signin", "/signup", "/onboarding", "/forgot-password", "/reset-password"];
   if (!session || hiddenOn.some((p) => pathname === p || pathname === `${p}/`)) {
     return null;
   }

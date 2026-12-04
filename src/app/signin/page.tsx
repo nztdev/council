@@ -106,6 +106,12 @@ export default function SignInPage() {
             Sign in
           </Button>
 
+          <p className="text-sm text-center mb-3">
+            <Link href="/forgot-password/" className="text-indigo font-medium">
+              Forgot your password?
+            </Link>
+          </p>
+
           <p className="text-sm text-ink-soft text-center mb-6">
             New here?{" "}
             <Link href="/signup/" className="text-indigo font-medium">

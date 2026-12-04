@@ -7,7 +7,8 @@ import { useAuth } from "@/lib/auth";
 import { basePath } from "@/lib/base-path";
 import { Card } from "@/components/ui";
 import { PageHero } from "@/components/ui/PageHero";
-import { BookOpen, ListChecks, LogOut } from "lucide-react";
+import { BookOpen, ListChecks, LogOut, Send } from "lucide-react";
+import { FEEDBACK_URL } from "@/lib/site";
 
 function ProfileContent() {
   const { profile, signOut, isPreview } = useAuth();
@@ -43,6 +44,19 @@ function ProfileContent() {
         </div>
 
         <ThemePicker />
+        {FEEDBACK_URL && (
+          <a
+            href={FEEDBACK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ui-card block p-4 mb-3 hover:border-indigo transition-colors"
+          >
+            <div className="flex items-center gap-3">
+              <Send className="text-indigo" size={20} />
+              <span className="text-sm font-medium">Send feedback</span>
+            </div>
+          </a>
+        )}
 
         <Card href="/guide" className="p-4 mb-3">
           <div className="flex items-center gap-3">
